@@ -2,18 +2,17 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 const App = () => {
   const [userData, setUserData] = useState([]);
-
+ const [index, setIndex] = useState(1)
   const getData = async () => {
-    const response = await axios.get(
-      "https://picsum.photos/v2/list?page=3&limit=30",
-    );
+    const response = await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=15`)
+    
     setUserData(response.data);
   };
 
 
 useEffect(function(){
   getData()
-},[])
+},[index])
 
 
 
@@ -33,8 +32,11 @@ useEffect(function(){
     });
   }
 
+ 
+
   return (
-    <div className="bg-black h-screen text-white">
+    <div className="bg-black h-full text-white p-7 ">
+      <h1 className="fixed bg-red-500 h-7 w-7 rounded">{index}</h1>
       {/* <button
         onClick={getData}
         className="bg-green-600 text-white px-5 py-2  m-4 rounded active:scale-95 "
@@ -44,8 +46,21 @@ useEffect(function(){
 
       <div className="flex flex-wrap gap-4">{printUserData}</div>
       <div className="flex justify-center items-center p-4 gap-4">
-        <button className="bg-amber-400 text-sm text-black rounded px-4 py-4 font-semibold ">Prev</button>
-        <button className="bg-amber-400 text-sm text-black rounded px-4 py-4 font-semibold ">Next</button>
+        <button 
+        onClick={()=>{
+          setIndex(index-1)
+        }}
+        className="bg-amber-400 text-sm text-black rounded px-4 py-4 font-semibold ">
+          Prev
+          </button>
+        <button 
+        onClick={()=>{
+          setIndex(index+1)
+         
+        }}
+        className="bg-amber-400 text-sm text-black rounded px-4 py-4 font-semibold ">
+          Next
+          </button>
       </div>
     </div>
   );
